@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KertMarket - Sua Loja Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        :root {
+            --primary: #ff4757;
+            --secondary: #2d3436;
+            --accent: #3742fa;
+            --light: #f1f2f6;
+            --dark: #2f3542;
+            --success: #2ed573;
+        }
+        
+        body {
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header e Navegação */
+        .header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo-img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .logo-text span {
+            color: white;
+        }
+        
+        .deliver-to {
+            font-size: 14px;
+            margin-left: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .deliver-to i {
+            margin-right: 5px;
+            color: var(--primary);
+        }
+        
+        .search-bar {
+            flex-grow: 1;
+            margin: 0 20px;
+            position: relative;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: none;
+            background: var(--light);
+            padding-left: 45px;
+        }
+        
+        .search-bar i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+        
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-icons a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 12px;
+            transition: color 0.3s;
+        }
+        
+        .nav-icons a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-icons i {
+            font-size: 20px;
+            margin-bottom: 3px;
+        }
+        
+        /* Abas de Navegação */
+        .tabs {
+            display: flex;
+            background: var(--light);
+            padding: 0 15px;
+            overflow-x: auto;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .tab {
+            padding: 15px 20px;
+            cursor: pointer;
+            font-weight: 500;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab:hover, .tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        /* Banner Rotativo */
+        .slider {
+            margin: 20px auto;
+            width: 95%;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .slides {
+            display: flex;
+            width: 400%;
+            height: 100%;
+        }
+        
+        .slide {
+            width: 25%;
+            transition: all 0.6s ease;
+        }
+        
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .navigation {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+        }
+        
+        .bar {
+            width: 20px;
+            height: 5px;
+            margin: 6px;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: 0.4s;
+        }
+        
+        .bar:hover, .bar.active {
+            background: var(--primary);
+            width: 30px;
+        }
+        
+        /* Categorias */
+        .section-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 30px 15px 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .view-all {
+            font-size: 14px;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .categories {
+            display: flex;
+            overflow-x: auto;
+            padding: 15px;
+            gap: 20px;
+        }
+        
+        .category {
+            min-width: 100px;
+            text-align: center;
+            background: white;
+            padding: 15px 10px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 24px;
+            color: var(--primary);
+        }
+        
+        .category-name {
+            font-size: 13px;
+            font-weight: 500;
+        }
+        
+        /* Produtos em Destaque */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .product {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .product:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 2;
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-size: 16px;
+            margin-bottom: 10px;
+            height: 40px;
+            overflow: hidden;
+            font-weight: 500;
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .current-price {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 18px;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .discount {
+            background: var(--success);
+            color: white;
+            padding: 3px 7px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .rating {
+            display: flex;
+            align-items: center;
+            margin-top: 5px;
+            font-size: 13px;
+            color: #ffc107;
+        }
+        
+        .rating-count {
+            color: #777;
+            margin-left: 5px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+        
+        .btn-cart {
+            background: var(--secondary);
+            color: white;
+            flex-grow: 1;
+            justify-content: center;
+        }
+        
+        .btn-cart:hover {
+            background: var(--dark);
+        }
+        
+        .btn-wishlist {
+            background: var(--light);
+            color: var(--dark);
+        }
+        
+        .btn-wishlist:hover {
+            background: #e6e6e6;
+        }
+        
+        /* Super Deals */
+        .super-deals {
+            background: linear-gradient(to right, var(--primary), #ff6b81);
+            color: white;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .super-deals::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: rgba(255,255,255,0.1);
+            transform: rotate(45deg);
+        }
+        
+        .deal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .deal-title {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .timer {
+            background: rgba(0,0,0,0.3);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .deal-products {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding: 10px 5px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .deal-product {
+            min-width: 200px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+        
+        .deal-product img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+        
+        .deal-product-info {
+            padding: 10px;
+        }
+        
+        .deal-product-title {
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .deal-product-price {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .deal-current-price {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 16px;
+        }
+        
+        .deal-original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 13px;
+        }
+        
+        /* Área de Login */
+        .auth-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .auth-box {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+        }
+        
+        .auth-header {
+            background: var(--secondary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .auth-close {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            background: var(--dark);
+        }
+        
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            color: #ccc;
+            transition: all 0.3s;
+        }
+        
+        .auth-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .auth-form {
+            padding: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .btn-auth {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .auth-footer {
+            text-align: center;
+            padding: 15px;
+            border-top: 1px solid #eee;
+            font-size: 14px;
+        }
+        
+        .auth-footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        /* Chatbot */
+        .chatbot {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .chat-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        
+        .chat-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .chat-window {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 320px;
+            height: 400px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background: var(--secondary);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .chat-avatar {
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .chat-close {
+            cursor: pointer;
+            font-size: 18px;
+        }
+        
+        .chat-messages {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .message {
+            padding: 10px 15px;
+            border-radius: 18px;
+            max-width: 80%;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .bot-message {
+            background: #f1f1f1;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .user-message {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #eee;
+            background: #f9f9f9;
+        }
+        
+        .chat-input input {
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            margin-right: 10px;
+            font-size: 14px;
+        }
+        
+        .chat-input button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--secondary);
+            color: white;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #444;
+        }
+        
+        /* Página de Categorias */
+        .category-page {
+            display: none;
+            padding: 20px;
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .back-button {
+            background: var(--light);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+        
+        /* Página de Afiliados */
+        .affiliate-page {
+            display: none;
+            padding: 20px;
+        }
+        
+        .affiliate-program {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        /* Página de Rastreio */
+        .tracking-page {
+            display: none;
+            padding: 20px;
+        }
+        
+        .tracking-form {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        /* Página de Pagamento */
+        .payment-page {
+            display: none;
+            padding: 20px;
+        }
+        
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .payment-option {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .payment-option:hover {
+            transform: translateY(-5px);
+        }
+        
+        .payment-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header {
+                flex-wrap: wrap;
+            }
+            
+            .search-bar {
+                order: 3;
+                margin: 10px 0 0;
+                width: 100%;
+            }
+            
+            .slider {
+                height: 200px;
+            }
+            
+            .products {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .product-img {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header com banner preto -->
+    <header class="header">
+        <a href="#" class="logo" id="homeLink">
+            <!-- Logo em SVG para a KertMarket -->
+            <svg class="logo-img" viewBox="0 0 100 40" xmlns="http://www.w3.org/2000/svg">
+                <rect x="0" y="0" width="100" height="40" fill="#ff4757" rx="5"/>
+                <text x="50" y="25" font-family="Arial" font-size="15" fill="white" text-anchor="middle">KertMarket</text>
+            </svg>
+            <div class="logo-text">Kert<span>Market</span></div>
+        </a>
+        <div class="deliver-to">
+            <i class="fas fa-map-marker-alt"></i>
+            Entregar em: Mozambique
+        </div>
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Pesquisar produtos...">
+        </div>
+        <div class="nav-icons">
+            <a href="#" id="loginBtn">
+                <i class="fas fa-user"></i>
+                <span>Entrar</span>
+            </a>
+            <a href="#" id="affiliateBtn">
+                <i class="fas fa-gift"></i>
+                <span>Afiliados</span>
+            </a>
+            <a href="#" id="trackingBtn">
+                <i class="fas fa-truck"></i>
+                <span>Rastrear</span>
+            </a>
+            <a href="#">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Carrinho</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Abas de Navegação -->
+    <div class="tabs">
+        <div class="tab active" data-category="all">Super Ofertas</div>
+        <div class="tab" data-category="electronics">Eletrônicos</div>
+        <div class="tab" data-category="fashion">Moda</div>
+        <div class="tab" data-category="home">Casa e Cozinha</div>
+        <div class="tab" data-category="beauty">Beleza</div>
+        <div class="tab" data-category="health">Saúde</div>
+        <div class="tab" data-category="sports">Esportes</div>
+        <div class="tab" data-category="automotive">Automóveis</div>
+        <div class="tab" data-category="toys">Brinquedos</div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div id="mainContent">
+        <!-- Flyer rotativo -->
+        <div class="slider">
+            <div class="slides">
+                <input type="radio" name="r" id="r1" checked>
+                <input type="radio" name="r" id="r2">
+                <input type="radio" name="r" id="r3">
+                <input type="radio" name="r" id="r4">
+                
+                <div class="slide s1">
+                    <img src="https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Super Ofertas">
+                </div>
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1468436139062-f60a71c5c892?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Tecnologia">
+                </div>
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Moda">
+                </div>
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Casa e Cozinha">
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <label for="r1" class="bar active"></label>
+                <label for="r2" class="bar"></label>
+                <label for="r3" class="bar"></label>
+                <label for="r4" class="bar"></label>
+            </div>
+        </div>
+
+        <!-- Categorias -->
+        <h2 class="section-title">
+            Categorias
+            <a href="#" class="view-all" id="viewAllCategories">Ver todas</a>
+        </h2>
+        <div class="categories">
+            <div class="category" data-category="electronics">
+                <div class="category-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="category-name">Telemóveis</div>
+            </div>
+            <div class="category" data-category="electronics">
+                <div class="category-icon">
+                    <i class="fas fa-laptop"></i>
+                </div>
+                <div class="category-name">Computadores</div>
+            </div>
+            <div class="category" data-category="fashion">
+                <div class="category-icon">
+                    <i class="fas fa-tshirt"></i>
+                </div>
+                <div class="category-name">Vestuário</div>
+            </div>
+            <div class="category" data-category="home">
+                <div class="category-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="category-name">Casa</div>
+            </div>
+            <div class="category" data-category="home">
+                <div class="category-icon">
+                    <i class="fas fa-couch"></i>
+                </div>
+                <div class="category-name">Móveis</div>
+            </div>
+            <div class="category" data-category="home">
+                <div class="category-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <div class="category-name">Cozinha</div>
+            </div>
+            <div class="category" data-category="electronics">
+                <div class="category-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+                <div class="category-name">Jogos</div>
+            </div>
+            <div class="category" data-category="automotive">
+                <div class="category-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="category-name">Automóveis</div>
+            </div>
+        </div>
+
+        <!-- Super Deals -->
+        <div class="super-deals">
+            <div class="deal-header">
+                <div class="deal-title">Super Ofertas do Dia</div>
+                <div class="timer">
+                    <i class="fas fa-clock"></i>
+                    Termina em: <span id="countdown">13:19:34</span>
+                </div>
+            </div>
+            <p>Aproveite nossas melhores ofertas por tempo limitado!</p>
+            
+            <div class="deal-products">
+                <div class="deal-product">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1099&q=80" alt="Relógio Inteligente">
+                    <div class="deal-product-info">
+                        <div class="deal-product-title">Relógio Inteligente Premium</div>
+                        <div class="deal-product-price">
+                            <span class="deal-current-price">2.300 MZN</span>
+                            <span class="deal-original-price">2.600 MZN</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="deal-product">
+                    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1064&q=80" alt="Fones de Ouvido">
+                    <div class="deal-product-info">
+                        <div class="deal-product-title">Fones Bluetooth Profissionais</div>
+                        <div class="deal-product-price">
+                            <span class="deal-current-price">1.200 MZN</span>
+                            <span class="deal-original-price">1.500 MZN</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="deal-product">
+                    <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1120&q=80" alt="Notebook">
+                    <div class="deal-product-info">
+                        <div class="deal-product-title">Notebook Ultrafino 15.6"</div>
+                        <div class="deal-product-price">
+                            <span class="deal-current-price">35.000 MZN</span>
+                            <span class="deal-original-price">42.000 MZN</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="deal-product">
+                    <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1074&q=80" alt="Smartphone">
+                    <div class="deal-product-info">
+                        <div class="deal-product-title">Smartphone Android 128GB</div>
+                        <div class="deal-product-price">
+                            <span class="deal-current-price">12.500 MZN</span>
+                            <span class="deal-original-price">15.000 MZN</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Produtos em Destaque -->
+        <h2 class="section-title">
+            Produtos em Destaque
+            <a href="#" class="view-all">Ver todos</a>
+        </h2>
+        <div class="products">
+            <!-- Produto 1 -->
+            <div class="product">
+                <div class="product-badge">Oferta</div>
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=880&q=80" alt="Smartphone Samsung" class="product-img">
+                <div class="product-info">
+                    <div class="product-title">Samsung S25 Ultra Phone Original</div>
+                    <div class="product-price">
+                        <span class="current-price">2.300 MZN</span>
+                        <span class="original-price">2.600 MZN</span>
+                        <span class="discount">-11%</span>
+                    </div>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span class="rating-count">(1024)</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-cart"><i class="fas fa-shopping-cart"></i> Add</button>
+                        <button class="btn btn-wishlist"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produto 2 -->
+            <div class="product">
+                <div class="product-badge">Novo</div>
+                <img src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=0895&q=80" alt="Smart Glasses" class="product-img">
+                <div class="product-info">
+                    <div class="product-title">6K HD AI Smart Glasses</div>
+                    <div class="product-price">
+                        <span class="current-price">100 MZN</span>
+                        <span class="original-price">460 MZN</span>
+                        <span class="discount">-79%</span>
+                    </div>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span class="rating-count">(110)</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-cart"><i class="fas fa-shopping-cart"></i> Add</button>
+                        <button class="btn btn-wishlist"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produto 3 -->
+            <div class="product">
+                <div class="product-badge">Mais Vendido</div>
+                <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=0644&q=80" alt="Relógio" class="product-img">
+                <div class="product-info">
+                    <div class="product-title">Relógio Mecânico Automático Masculino</div>
+                    <div class="product-price">
+                        <span class="current-price">2.300 MZN</span>
+                        <span class="original-price">2.600 MZN</span>
+                        <span class="discount">-11%</span>
+                    </div>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span class="rating-count">(1000+)</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-cart"><i class="fas fa-shopping-cart"></i> Add</button>
+                        <button class="btn btn-wishlist"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produto 4 -->
+            <div class="product">
+                <div class="product-badge">Promoção</div>
+                <img src="https://images.unsplash.com/photo-1585155770447-2f66e2a397b5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1169&q=80" alt="Alças" class="product-img">
+                <div class="product-info">
+                    <div class="product-title">Alças de Paraquedas para Eletrodomésticos</div>
+                    <div class="product-price">
+                        <span class="current-price">114 MZN</span>
+                        <span class="original-price">714 MZN</span>
+                        <span class="discount">-84%</span>
+                    </div>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span class="rating-count">(10000+)</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-cart"><i class="fas fa-shopping-cart"></i> Add</button>
+                        <button class="btn btn-wishlist"><i class="fas fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página de Categorias -->
+    <div class="category-page" id="categoryPage">
+        <div class="category-header">
+            <button class="back-button" id="backFromCategory">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h2 id="categoryTitle">Categoria</h2>
+        </div>
+        <div class="products" id="categoryProducts">
+            <!-- Os produtos serão carregados aqui via JavaScript -->
+        </div>
+    </div>
+
+    <!-- Página de Afiliados -->
+    <div class="affiliate-page" id="affiliatePage">
+        <div class="category-header">
+            <button class="back-button" id="backFromAffiliate">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h2>Programa de Afiliados</h2>
+        </div>
+        
+        <div class="affiliate-program">
+            <h3>Junte-se ao nosso programa de afiliados</h3>
+            <p>Ganhe comissões promovendo os produtos da KertMarket. Cada venda gerada através do seu link de afiliado rende até 15% de comissão.</p>
+            
+            <div class="form-group">
+                <label>Nome Completo</label>
+                <input type="text" placeholder="Seu nome completo">
+            </div>
+            
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="Seu email">
+            </div>
+            
+            <div class="form-group">
+                <label>Telefone</label>
+                <input type="tel" placeholder="Seu telefone">
+            </div>
+            
+            <button class="btn-auth">Inscrever-se como Afiliado</button>
+        </div>
+    </div>
+
+    <!-- Página de Rastreio -->
+    <div class="tracking-page" id="trackingPage">
+        <div class="category-header">
+            <button class="back-button" id="backFromTracking">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h2>Rastrear Encomenda</h2>
+        </div>
+        
+        <div class="tracking-form">
+            <div class="form-group">
+                <label>Número de Rastreio</label>
+                <input type="text" placeholder="Insira o código de rastreio" id="trackingNumber">
+            </div>
+            <button class="btn-auth" id="trackButton">Rastrear</button>
+            
+            <div id="trackingResult" style="margin-top: 20px; display: none;">
+                <h3>Status da Encomenda</h3>
+                <div class="tracking-status">
+                    <div class="status-item active">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Pedido Recebido</span>
+                        <small>2023-06-15 10:30</small>
+                    </div>
+                    <div class="status-item active">
+                        <i class="fas fa-cog"></i>
+                        <span>Processamento</span>
+                        <small>2023-06-15 14:45</small>
+                    </div>
+                    <div class="status-item">
+                        <i class="fas fa-truck"></i>
+                        <span>Em Trânsito</span>
+                        <small>Aguardando</small>
+                    </div>
+                    <div class="status-item">
+                        <i class="fas fa-box-open"></i>
+                        <span>Entregue</span>
+                        <small>Aguardando</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página de Pagamento -->
+    <div class="payment-page" id="paymentPage">
+        <div class="category-header">
+            <button class="back-button" id="backFromPayment">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h2>Métodos de Pagamento</h2>
+        </div>
+        
+        <p>Escolha o método de pagamento preferido para finalizar sua compra:</p>
+        
+        <div class="payment-options">
+            <div class="payment-option">
+                <div class="payment-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <h3>M-Pesa</h3>
+                <p>Pagamento por M-Pesa</p>
+            </div>
+            
+            <div class="payment-option">
+                <div class="payment-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>e-Mola</h3>
+                <p>Pagamento por e-Mola</p>
+            </div>
+            
+            <div class="payment-option">
+                <div class="payment-icon">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <h3>Cartão de Crédito</h3>
+                <p>Visa, Mastercard</p>
+            </div>
+            
+            <div class="payment-option">
+                <div class="payment-icon">
+                    <i class="fas fa-university"></i>
+                </div>
+                <h3>Transferência Bancária</h3>
+                <p>Transferência directa</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Área de Login -->
+    <div class="auth-container" id="authContainer">
+        <div class="auth-box">
+            <div class="auth-header">
+                <h2>Bem-vindo à KertMarket</h2>
+                <div class="auth-close" id="authClose">×</div>
+            </div>
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">Entrar</div>
+                <div class="auth-tab" data-tab="register">Registrar</div>
+            </div>
+            <div class="auth-form">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Seu endereço de email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Senha</label>
+                        <input type="password" id="password" placeholder="Sua senha" required>
+                    </div>
+                    <button type="submit" class="btn-auth">Entrar</button>
+                </form>
+                
+                <form id="registerForm" style="display: none;">
+                    <div class="form-group">
+                        <label for="name">Nome Completo</label>
+                        <input type="text" id="name" placeholder="Seu nome completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">Email</label>
+                        <input type="email" id="reg-email" placeholder="Seu endereço de email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-password">Senha</label>
+                        <input type="password" id="reg-password" placeholder="Crie uma senha" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirmar Senha</label>
+                        <input type="password" id="confirm-password" placeholder="Confirme sua senha" required>
+                    </div>
+                    <button type="submit" class="btn-auth">Criar Conta</button>
+                </form>
+            </div>
+            <div class="auth-footer">
+                <p>Ao continuar, você concorda com nossos <a href="#">Termos de Serviço</a> e <a href="#">Política de Privacidade</a>.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <div class="chatbot">
+        <div class="chat-icon" id="chatButton">
+            <i class="fas fa-comment-dots"></i>
+        </div>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <div class="chat-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div>
+                        <div>Atendente Virtual</div>
+                        <small>Online</small>
+                    </div>
+                </div>
+                <div class="chat-close" id="closeChat">×</div>
+            </div>
+            <div class="chat-messages">
+                <div class="message bot-message">Olá! Sou o assistente virtual da KertMarket. Como posso ajudar você hoje?</div>
+                <div class="message bot-message">Posso ajudar com: informações de produtos, rastreamento de pedidos, problemas com pagamento e mais.</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" placeholder="Digite sua mensagem..." id="chatInput">
+                <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>KertMarket</h3>
+                <p>Sua loja online confiável para produtos de qualidade com os melhores preços.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Links Rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Sobre Nós</a></li>
+                    <li><a href="#">Contactos</a></li>
+                    <li><a href="#">Perguntas Frequentes</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Termos de Serviço</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Área do Cliente</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Minha Conta</a></li>
+                    <li><a href="#">Meus Pedidos</a></li>
+                    <li><a href="#">Lista de Desejos</a></li>
+                    <li><a href="#">Rastrear Encomenda</a></li>
+                    <li><a href="#">Centro de Ajuda</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contactos</h3>
+                <ul class="footer-links">
+                    <li><i class="fas fa-envelope"></i> apoio@kertmarket.com</li>
+                    <li><i class="fas fa-phone"></i> +258 84 123 4567</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Maputo, Mozambique</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 KertMarket. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Base de dados simulada para o chatbot
+        const chatbotDatabase = {
+            "saudacao": ["Olá! Como posso ajudar?", "Oi! Em que posso ser útil?", "Olá! Bem-vindo à KertMarket!"],
+            "produtos": ["Temos uma vasta gama de produtos. Que categoria lhe interessa?", "Temos eletrônicos, moda, casa e muito mais. O que procura?"],
+            "pagamento": ["Aceitamos M-Pesa, e-Mola, cartão de crédito e transferência bancária.", "Pode pagar com M-Pesa, e-Mola, cartão ou transferência."],
+            "entrega": ["Entregamos em toda Mozambique em 3-7 dias úteis.", "O prazo de entrega é de 3 a 7 dias úteis para todo o país."],
+            "devolucao": ["Temos política de devolução de 14 dias após a entrega.", "Pode devolver produtos em 14 dias se não ficar satisfeito."],
+            "afiliados": ["Temos um programa de afiliados com comissões de até 15%.", "Junte-se ao nosso programa de afiliados e ganhe comissões."],
+            "rastreio": ["Para rastrear sua encomenda, precisa do código de rastreio.", "Visite a página de rastreio e insira seu código."],
+            "default": ["Desculpe, não entendi. Pode reformular?", "Não tenho informação sobre isso. Contacte nosso apoio."]
+        };
+
+        // Categorias e produtos
+        const categories = {
+            "electronics": [
+                { name: "Smartphone Samsung S25", price: "2.300 MZN", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=880&q=80" },
+                { name: "Notebook Ultrafino", price: "35.000 MZN", image: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1120&q=80" },
+                { name: "Fones Bluetooth", price: "1.200 MZN", image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1064&q=80" }
+            ],
+            "fashion": [
+                { name: "T-shirt Casual", price: "500 MZN", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1160&q=80" },
+                { name: "Calças Jeans", price: "850 MZN", image: "https://images.unsplash.com/photo-1542272604-787c3835535d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1026&q=80" },
+                { name: "Sapatos Social", price: "1.500 MZN", image: "https://images.unsplash.com/photo-1560769624-7f8f6e159834?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=928&q=80" }
+            ],
+            "home": [
+                { name: "Jogo de Panelas", price: "3.500 MZN", image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1169&q=80" },
+                { name: "Conjunto de Sofá", price: "25.000 MZN", image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" },
+                { name: "Mesa de Jantar", price: "12.000 MZN", image: "https://images.unsplash.com/photo-1533090368676-1fd25485db88?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1169&q=80" }
+            ]
+        };
+
+        // Script para o slider automático
+        let counter = 1;
+        setInterval(function() {
+            document.getElementById('r' + counter).checked = true;
+            counter++;
+            if (counter > 4) {
+                counter = 1;
+            }
+        }, 5000);
+        
+        // Script para o countdown
+        function updateCountdown() {
+            const now = new Date();
+            let hours = 13 - now.getHours();
+            let minutes = 19 - now.getMinutes();
+            let seconds = 34 - now.getSeconds();
+            
+            if (seconds < 0) {
+                seconds += 60;
+                minutes--;
+            }
+            if (minutes < 0) {
+                minutes += 60;
+                hours--;
+            }
+            if (hours < 0) {
+                hours += 24;
+            }
+            
+            document.getElementById('countdown').textContent = 
+                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Script para o chatbot
+        document.getElementById('chatButton').addEventListener('click', function() {
+            document.getElementById('chatWindow').style.display = 'flex';
+        });
+        
+        document.getElementById('closeChat').addEventListener('click', function() {
+            document.getElementById('chatWindow').style.display = 'none';
+        });
+        
+        document.getElementById('sendMessage').addEventListener('click', function() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message !== '') {
+                const messagesContainer = document.querySelector('.chat-messages');
+                const userMessage = document.createElement('div');
+                userMessage.classList.add('message', 'user-message');
+                userMessage.textContent = message;
+                messagesContainer.appendChild(userMessage);
+                
+                input.value = '';
+                
+                // Resposta inteligente do bot baseada nas palavras-chave
+                setTimeout(function() {
+                    const botMessage = document.createElement('div');
+                    botMessage.classList.add('message', 'bot-message');
+                    
+                    let response = "";
+                    const lowerMessage = message.toLowerCase();
+                    
+                    if (lowerMessage.includes("olá") || lowerMessage.includes("oi") || lowerMessage.includes("ola")) {
+                        response = chatbotDatabase.saudacao[Math.floor(Math.random() * chatbotDatabase.saudacao.length)];
+                    } else if (lowerMessage.includes("produto") || lowerMessage.includes("comprar")) {
+                        response = chatbotDatabase.produtos[Math.floor(Math.random() * chatbotDatabase.produtos.length)];
+                    } else if (lowerMessage.includes("pagamento") || lowerMessage.includes("pagar") || lowerMessage.includes("mpesa") || lowerMessage.includes("m-pesa") || lowerMessage.includes("emola") || lowerMessage.includes("e-mola")) {
+                        response = chatbotDatabase.pagamento[Math.floor(Math.random() * chatbotDatabase.pagamento.length)];
+                    } else if (lowerMessage.includes("entrega") || lowerMessage.includes("envio") || lowerMessage.includes("tempo")) {
+                        response = chatbotDatabase.entrega[Math.floor(Math.random() * chatbotDatabase.entrega.length)];
+                    } else if (lowerMessage.includes("devolução") || lowerMessage.includes("devolucao") || lowerMessage.includes("devolver")) {
+                        response = chatbotDatabase.devolucao[Math.floor(Math.random() * chatbotDatabase.devolucao.length)];
+                    } else if (lowerMessage.includes("afiliado") || lowerMessage.includes("comissão") || lowerMessage.includes("comissao")) {
+                        response = chatbotDatabase.afiliados[Math.floor(Math.random() * chatbotDatabase.afiliados.length)];
+                    } else if (lowerMessage.includes("rastreio") || lowerMessage.includes("rastrear") || lowerMessage.includes("encomenda")) {
+                        response = chatbotDatabase.rastreio[Math.floor(Math.random() * chatbotDatabase.rastreio.length)];
+                    } else {
+                        response = chatbotDatabase.default[Math.floor(Math.random() * chatbotDatabase.default.length)];
+                    }
+                    
+                    botMessage.textContent = response;
+                    messagesContainer.appendChild(botMessage);
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }, 1000);
+                
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+        });
+
+        // Permitir enviar mensagem com Enter
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('sendMessage').click();
+            }
+        });
+        
+        // Script para o sistema de login
+        document.getElementById('loginBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('authContainer').style.display = 'flex';
+        });
+        
+        document.getElementById('authClose').addEventListener('click', function() {
+            document.getElementById('authContainer').style.display = 'none';
+        });
+        
+        const authTabs = document.querySelectorAll('.auth-tab');
+        authTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                authTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                if (this.dataset.tab === 'login') {
+                    document.getElementById('loginForm').style.display = 'block';
+                    document.getElementById('registerForm').style.display = 'none';
+                } else {
+                    document.getElementById('loginForm').style.display = 'none';
+                    document.getElementById('registerForm').style.display = 'block';
+                }
+            });
+        });
+        
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Login realizado com sucesso!');
+            document.getElementById('authContainer').style.display = 'none';
+        });
+        
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Conta criada com sucesso!');
+            document.getElementById('authContainer').style.display = 'none';
+        });
+        
+        // Fechar modal ao clicar fora dele
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('authContainer')) {
+                document.getElementById('authContainer').style.display = 'none';
+            }
+        });
+
+        // Navegação entre páginas
+        document.getElementById('homeLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            showMainContent();
+        });
+
+        document.getElementById('affiliateBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            showAffiliatePage();
+        });
+
+        document.getElementById('trackingBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            showTrackingPage();
+        });
+
+        document.getElementById('viewAllCategories').addEventListener('click', function(e) {
+            e.preventDefault();
+            showCategoryPage('all');
+        });
+
+        // Botões de voltar
+        document.getElementById('backFromCategory').addEventListener('click', function() {
+            showMainContent();
+        });
+
+        document.getElementById('backFromAffiliate').addEventListener('click', function() {
+            showMainContent();
+        });
+
+        document.getElementById('backFromTracking').addEventListener('click', function() {
+            showMainContent();
+        });
+
+        document.getElementById('backFromPayment').addEventListener('click', function() {
+            showMainContent();
+        });
+
+        // Funções para mostrar páginas
+        function showMainContent() {
+            document.getElementById('mainContent').style.display = 'block';
+            document.getElementById('categoryPage').style.display = 'none';
+            document.getElementById('affiliatePage').style.display = 'none';
+            document.getElementById('trackingPage').style.display = 'none';
+            document.getElementById('paymentPage').style.display = 'none';
+        }
+
+        function showCategoryPage(category) {
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('categoryPage').style.display = 'block';
+            document.getElementById('affiliatePage').style.display = 'none';
+            document.getElementById('trackingPage').style.display = 'none';
+            document.getElementById('paymentPage').style.display = 'none';
+            
+            // Definir título da categoria
+            const categoryTitles = {
+                'electronics': 'Eletrônicos',
+                'fashion': 'Moda',
+                'home': 'Casa e Cozinha',
+                'all': 'Todas as Categorias'
+            };
+            
+            document.getElementById('categoryTitle').textContent = categoryTitles[category] || 'Categoria';
+            
+            // Carregar produtos da categoria
+            const productsContainer = document.getElementById('categoryProducts');
+            productsContainer.innerHTML = '';
+            
+            let productsToShow = [];
+            
+            if (category === 'all') {
+                // Mostrar produtos de todas as categorias
+                for (const cat in categories) {
+                    productsToShow = productsToShow.concat(categories[cat]);
+                }
+            } else if (categories[category]) {
+                productsToShow = categories[category];
+            }
+            
+            // Renderizar produtos
+            productsToShow.forEach(product => {
+                const productElement = document.createElement('div');
+                productElement.className = 'product';
+                productElement.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-img">
+                    <div class="product-info">
+                        <div class="product-title">${product.name}</div>
+                        <div class="product-price">
+                            <span class="current-price">${product.price}</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-cart"><i class="fas fa-shopping-cart"></i> Add</button>
+                            <button class="btn btn-wishlist"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                `;
+                productsContainer.appendChild(productElement);
+            });
+        }
+
+        function showAffiliatePage() {
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('categoryPage').style.display = 'none';
+            document.getElementById('affiliatePage').style.display = 'block';
+            document.getElementById('trackingPage').style.display = 'none';
+            document.getElementById('paymentPage').style.display = 'none';
+        }
+
+        function showTrackingPage() {
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('categoryPage').style.display = 'none';
+            document.getElementById('affiliatePage').style.display = 'none';
+            document.getElementById('trackingPage').style.display = 'block';
+            document.getElementById('paymentPage').style.display = 'none';
+        }
+
+        function showPaymentPage() {
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('categoryPage').style.display = 'none';
+            document.getElementById('affiliatePage').style.display = 'none';
+            document.getElementById('trackingPage').style.display = 'none';
+            document.getElementById('paymentPage').style.display = 'block';
+        }
+
+        // Tornar categorias clicáveis
+        document.querySelectorAll('.category').forEach(category => {
+            category.addEventListener('click', function() {
+                const categoryType = this.getAttribute('data-category');
+                showCategoryPage(categoryType);
+            });
+        });
+
+        // Tornar abas clicáveis
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                const category = this.getAttribute('data-category');
+                showCategoryPage(category);
+            });
+        });
+
+        // Rastreio de encomenda
+        document.getElementById('trackButton').addEventListener('click', function() {
+            const trackingNumber = document.getElementById('trackingNumber').value;
+            if (trackingNumber) {
+                document.getElementById('trackingResult').style.display = 'block';
+            } else {
+                alert('Por favor, insira um número de rastreio.');
+            }
+        });
+
+        // Adicionar produtos ao carrinho
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('btn-cart') || e.target.closest('.btn-cart')) {
+                alert('Produto adicionado ao carrinho!');
+            }
+            
+            if (e.target.classList.contains('btn-wishlist') || e.target.closest('.btn-wishlist')) {
+                alert('Produto adicionado à lista de desejos!');
+            }
+        });
+
+        // Inicializar a página
+        showMainContent();
+    </script>
+</body>
+</html>
